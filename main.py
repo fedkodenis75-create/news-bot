@@ -11,7 +11,7 @@ import os
 BOT_TOKEN = os.getenv("8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
 ADMINS = [2018532527, 1532985186]
 
-bot = Bot(token=8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8)
+bot = Bot(token="8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
 dp = Dispatcher()
 
 menu = ReplyKeyboardMarkup(

@@ -6,16 +6,17 @@ from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
 from aiogram.filters import CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-import os
 
-BOT_TOKEN = os.getenv("8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
+BOT_TOKEN = "8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8"
 ADMINS = [2018532527, 1532985186]
 
-bot = Bot(token="8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
+bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 menu = ReplyKeyboardMarkup(
-    keyboard=[[KeyboardButton(text="📢 Надіслати новину")]],
+    keyboard=[
+        [KeyboardButton(text="📢 Надіслати новину")]
+    ],
     resize_keyboard=True
 )
 
@@ -34,9 +35,11 @@ async def ask_news(message: Message, state: FSMContext):
 @dp.message(NewsState.waiting)
 async def get_news(message: Message, state: FSMContext):
     user = message.from_user
-    text = message.caption or message.text or "📷 Медіа без тексту"
 
-    author = f"@{user.username}" if user.username else f"ID: {user.id}"
+    text = message.caption or message.text or "📷 Медіа без тексту"
+   author = f"{user.full_name}"
+if user.username:
+    author += f" (@{user.username})"
     time_now = datetime.now().strftime("%H:%M %d.%m")
 
     await message.answer("✅ Новину отримано!")

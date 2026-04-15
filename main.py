@@ -10,7 +10,7 @@ from aiogram.fsm.state import State, StatesGroup
 BOT_TOKEN = "8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8"
 ADMINS = [2018532527, 1532985186]
 
-bot = Bot(token=BOT_TOKEN)
+bot = Bot(token="8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
 dp = Dispatcher()
 
 menu = ReplyKeyboardMarkup(

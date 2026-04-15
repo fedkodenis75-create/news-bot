@@ -8,7 +8,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 import os
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("8705305432:AAHVVCNSsAo7aQPmwsgWjBKloJPswqBWXj8")
 ADMINS = [2018532527, 1532985186]
 
 bot = Bot(token=BOT_TOKEN)
